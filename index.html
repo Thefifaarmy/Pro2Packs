@@ -431,10 +431,18 @@ function buyPack(key){
   openPack(key,null,false); saveAll();
 }
 function filterPoolByPack(p){
-  let pool=state.players.filter(pl=>pl.ovr>=p.min&&pl.ovr<=p.max);
-  if(p.sourceMode==='cardType') pool=pool.filter(pl=>pl.type===p.source);
-  else pool=pool.filter(pl=>pl.league===p.source);
-  if(pool.length===0) pool=state.players.filter(pl=>pl.ovr>=p.min&&pl.ovr<=p.max);
+  let pool = state.players.filter(pl => pl.ovr >= p.min && pl.ovr <= p.max);
+
+  if(p.sourceMode==='cardType'){
+    // NEW: if "all", keep every type; otherwise filter by the chosen type
+    if(p.source && p.source !== 'all'){
+      pool = pool.filter(pl => (pl.type||'').toLowerCase() === (p.source||'').toLowerCase());
+    }
+  }else{
+    pool = pool.filter(pl => pl.league === p.source);
+  }
+
+  if(pool.length===0) pool = state.players.filter(pl => pl.ovr >= p.min && pl.ovr <= p.max);
   return pool;
 }
 function chooseTypeByOdds(odds){
