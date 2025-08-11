@@ -633,10 +633,18 @@ function refreshSourceSelect(){
   const mode=EL('packSourceMode').value;
   const sel=EL('packSourceSelect'); sel.innerHTML='';
   if(mode==='cardType'){
-    Object.keys(state.cardTypes).forEach(k=>{ const o=document.createElement('option'); o.value=k; o.textContent=`Type: ${k}`; sel.appendChild(o); });
-  }else{
-    Object.keys(state.leagues).forEach(k=>{ const o=document.createElement('option'); o.value=k; o.textContent=`League: ${k}`; sel.appendChild(o); });
-  }
+  // NEW: add an "all" option first
+  const allOpt=document.createElement('option');
+  allOpt.value='all';
+  allOpt.textContent='All card types';
+  sel.appendChild(allOpt);
+
+  Object.keys(state.cardTypes).forEach(k=>{
+    const o=document.createElement('option');
+    o.value=k;
+    o.textContent=`Type: ${k}`;
+    sel.appendChild(o);
+  });
 }
 function refreshWinPackSelect(){
   const sel=EL('rewardPackKey'); if(!sel) return; sel.innerHTML='';
